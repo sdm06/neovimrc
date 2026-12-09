@@ -2,20 +2,38 @@ return {
 	"stevearc/conform.nvim",
 	opts = {},
 	config = function()
+		-- Use Prettier when it is installed, otherwise fall back to LSP formatting.
+		local prettier = function()
+			if vim.fn.executable("prettier") == 1 then
+				return { "prettier" }
+			end
+			return {}
+		end
+
 		require("conform").setup({
 			format_on_save = {
 				timeout_ms = 5000,
-                lsp_format = "fallback",
+				lsp_format = "fallback",
 			},
 			formatters_by_ft = {
-				c = { "clang-format" },
-				cpp = { "clang-format" },
 				lua = { "stylua" },
 				go = { "gofmt" },
-				odin = { "odinfmt" },
-				javascript = { "prettier" },
-				typescript = { "prettier" },
-				elixir = { "mix" },
+				rust = { "rustfmt" },
+				zig = { "zigfmt" },
+				c = { "clang-format" },
+				cpp = { "clang-format" },
+				javascript = prettier,
+				javascriptreact = prettier,
+				typescript = prettier,
+				typescriptreact = prettier,
+				html = prettier,
+				css = prettier,
+				scss = prettier,
+				json = prettier,
+				jsonc = prettier,
+				yaml = prettier,
+				markdown = prettier,
+				-- python = { "ruff_format" }, -- uncomment when you start using Python
 			},
 			formatters = {
 				["clang-format"] = {

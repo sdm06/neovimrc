@@ -1,17 +1,12 @@
 require("sdm.set")
 require("sdm.remap")
 require("sdm.lazy_init")
-vim.opt.clipboard = "unnamedplus"
 
 local augroup = vim.api.nvim_create_augroup
 local sdm_group = augroup("sdm_group", {})
-
-local autocmd = vim.api.nvim_create_autocmd
 local yank_group = augroup("HighlightYank", {})
 
-function R(name)
-	require("plenary.reload").reload_module(name)
-end
+local autocmd = vim.api.nvim_create_autocmd
 
 vim.filetype.add({
 	extension = {
@@ -30,21 +25,10 @@ autocmd("TextYankPost", {
 	end,
 })
 
-autocmd({ "BufWritePre" }, {
+autocmd("BufWritePre", {
 	group = sdm_group,
 	pattern = "*",
 	command = [[%s/\s\+$//e]],
-})
-
-autocmd("BufEnter", {
-	group = sdm_group,
-	callback = function()
-		if vim.bo.filetype == "zig" then
-			pcall(vim.cmd.colorscheme, "tokyonight-night")
-		else
-			pcall(vim.cmd.colorscheme, "rose-pine-moon")
-		end
-	end,
 })
 
 autocmd("LspAttach", {
@@ -75,11 +59,11 @@ autocmd("LspAttach", {
 		vim.keymap.set("i", "<C-h>", function()
 			vim.lsp.buf.signature_help()
 		end, opts)
-		vim.keymap.set("n", "[d", function()
-			vim.diagnostic.goto_next()
-		end, opts)
 		vim.keymap.set("n", "]d", function()
-			vim.diagnostic.goto_prev()
+			vim.diagnostic.jump({ count = 1 })
+		end, opts)
+		vim.keymap.set("n", "[d", function()
+			vim.diagnostic.jump({ count = -1 })
 		end, opts)
 	end,
 })

@@ -14,7 +14,12 @@ vim.opt.wrap = false
 
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
+
+-- Keep undo history, and make sure the directory exists before Neovim
+-- tries to write to it on the first save.
+local undodir = vim.fn.stdpath("state") .. "/undo"
+vim.fn.mkdir(undodir, "p")
+vim.opt.undodir = undodir
 vim.opt.undofile = true
 
 vim.opt.hlsearch = false
@@ -29,3 +34,10 @@ vim.opt.isfname:append("@-@")
 vim.opt.updatetime = 50
 
 vim.opt.colorcolumn = "80"
+
+-- Use the system clipboard (works out of the box on Wayland with wl-clipboard).
+vim.opt.clipboard = "unnamedplus"
+vim.opt.mouse = "a"
+
+vim.opt.splitright = true
+vim.opt.splitbelow = true
