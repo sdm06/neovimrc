@@ -41,3 +41,24 @@ vim.opt.mouse = "a"
 
 vim.opt.splitright = true
 vim.opt.splitbelow = true
+
+-- Web and data files use 2-space indentation; everything else stays at 4.
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = {
+		"javascript",
+		"javascriptreact",
+		"typescript",
+		"typescriptreact",
+		"html",
+		"css",
+		"scss",
+		"json",
+		"jsonc",
+	},
+	callback = function()
+		vim.opt_local.tabstop = 2
+		vim.opt_local.softtabstop = 2
+		vim.opt_local.shiftwidth = 2
+		vim.opt_local.expandtab = true
+	end,
+})

@@ -4,6 +4,9 @@ return {
 		build = ":TSUpdate",
 		lazy = false,
 		init = function()
+			-- JSONC files use the JSON parser.
+			vim.treesitter.language.register("json", "jsonc")
+
 			local parsers = {
 				"lua",
 				"vim",
@@ -16,7 +19,6 @@ return {
 				"css",
 				"scss",
 				"json",
-				"jsonc",
 				"yaml",
 				"toml",
 				"markdown",
